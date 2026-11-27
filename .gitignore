@@ -32,3 +32,8 @@ ENV/
 
 # Logs
 *.log
+
+# 2026
+secret_santa_mapping_2026.json
+messages_whatsapp_2026.md
+preview-2026.html
