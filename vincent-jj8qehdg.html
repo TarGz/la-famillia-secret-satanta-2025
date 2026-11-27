@@ -42,20 +42,14 @@
     z-index: 0; pointer-events: none;
   }
 
-  /* Fairy lights */
-  .lights { position: fixed; top: -6px; left: 0; right: 0; height: 50px; z-index: 5; pointer-events: none; display: flex; justify-content: space-around; }
-  .lights::before {
-    content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 20px;
-    border-bottom: 2px solid #1b1b1b; border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  }
-  .bulb { position: relative; top: 22px; width: 12px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: glow 1.4s ease-in-out infinite alternate; }
-  .bulb::before { content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px; background: #333; border-radius: 2px; }
-  .bulb:nth-child(4n+1) { background: #ff4d5e; color: #ff4d5e; }
-  .bulb:nth-child(4n+2) { background: #ffd23f; color: #ffd23f; animation-delay: .35s; }
-  .bulb:nth-child(4n+3) { background: #3ddc84; color: #3ddc84; animation-delay: .7s; }
-  .bulb:nth-child(4n+4) { background: #4dabff; color: #4dabff; animation-delay: 1.05s; }
-  .bulb:nth-child(odd) { top: 26px; }
-  @keyframes glow { from { opacity: .35; box-shadow: none } to { opacity: 1; box-shadow: 0 0 14px 4px currentColor } }
+  /* Pine garland with lights */
+  .garland { position: fixed; top: 0; left: 0; width: 100%; height: 96px; z-index: 5; pointer-events: none; overflow: visible; filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+  .garland .bulb { animation: glow 1.6s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .45 } to { opacity: 1 } }
+  .garland .halo { animation: halo 1.6s ease-in-out infinite alternate; }
+  @keyframes halo { from { opacity: 0 } to { opacity: .7 } }
+  .garland .bauble { animation: swing 3s ease-in-out infinite alternate; transform-box: view-box; }
+  @keyframes swing { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
 
   /* Snow canvases */
   #snow-back, #snow-front { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -67,7 +61,7 @@
   .ground svg { width: 100%; height: 100%; display: block; }
 
   /* Layout */
-  .page { position: relative; z-index: 10; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 80px 16px 140px; }
+  .page { position: relative; z-index: 10; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 120px 16px 140px; }
   .card {
     position: relative; width: 100%; max-width: 560px;
     border: 10px solid transparent;
@@ -79,25 +73,10 @@
     box-shadow: 0 30px 80px rgba(0,0,0,.55);
     text-align: center;
   }
-  /* Snow cap on top of the card */
-  .card::before {
-    content: ""; position: absolute; top: -34px; left: -22px; right: -22px; height: 54px; z-index: 2;
-    background:
-      radial-gradient(circle at 6% 70%, #fff 22px, transparent 23px),
-      radial-gradient(circle at 18% 55%, #fff 30px, transparent 31px),
-      radial-gradient(circle at 33% 70%, #fff 24px, transparent 25px),
-      radial-gradient(circle at 48% 50%, #fff 32px, transparent 33px),
-      radial-gradient(circle at 63% 68%, #fff 26px, transparent 27px),
-      radial-gradient(circle at 78% 52%, #fff 30px, transparent 31px),
-      radial-gradient(circle at 93% 70%, #fff 24px, transparent 25px),
-      radial-gradient(circle at 26% 75%, #fff 22px, transparent 23px),
-      radial-gradient(circle at 56% 75%, #fff 22px, transparent 23px),
-      radial-gradient(circle at 86% 75%, #fff 22px, transparent 23px),
-      linear-gradient(#fff, #fff) center 30px / calc(100% - 16px) 22px no-repeat;
-    filter: drop-shadow(0 4px 3px rgba(0,0,0,.15));
-  }
+  /* Snow cap on top of the card (SVG built by JS to fit the card) */
+  .snowcap { position: absolute; top: -40px; left: -18px; width: calc(100% + 36px); height: 70px; z-index: 2; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 2px rgba(20,40,90,.18)); }
   /* Icicles */
-  .icicles { position: absolute; top: 14px; left: 24px; right: 24px; height: 24px; display: flex; justify-content: space-between; pointer-events: none; }
+  .icicles { position: absolute; top: 12px; left: 24px; right: 24px; height: 24px; display: flex; justify-content: space-between; pointer-events: none; }
   .icicles span { width: 6px; background: linear-gradient(#fff, rgba(220,240,255,.2)); border-radius: 0 0 6px 6px; }
 
   .kicker { font-weight: 900; letter-spacing: .25em; text-transform: uppercase; color: var(--green); font-size: .8rem; }
@@ -186,7 +165,7 @@
 
 
   /* Holly on the card */
-  .holly { position: absolute; top: -40px; left: -30px; width: 90px; z-index: 3; transform: rotate(-12deg); filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+  .holly { position: absolute; top: -48px; left: -34px; width: 90px; z-index: 3; transform: rotate(-12deg); filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
 
   /* Sleigh flying across the sky */
   .sleigh { position: fixed; top: 0; left: 0; width: 300px; z-index: 15; pointer-events: none; animation: fly 22s linear infinite; animation-delay: 1s; opacity: 0; }
@@ -236,7 +215,7 @@
     .moon { width: 60px; height: 60px; top: 50px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gift, .reveal-button::after, .bulb, .star { animation: none; }
+    .gift, .reveal-button::after, .garland *, .star { animation: none; }
   }
 </style>
 </head>
@@ -265,7 +244,7 @@
   <rect x="226" y="11" width="16" height="4" rx="2" fill="#fff"/>
 </svg>
 
-<div class="lights" id="lights" aria-hidden="true"></div>
+<svg class="garland" id="garland" aria-hidden="true"></svg>
 
 <main class="page">
   <div class="card" id="card">
@@ -275,6 +254,7 @@
       <circle cx="40" cy="32" r="7" fill="#d62839"/><circle cx="51" cy="33" r="7" fill="#e63946"/><circle cx="46" cy="24" r="7" fill="#c1121f"/>
       <circle cx="44" cy="22" r="2" fill="#fff" opacity=".6"/>
     </svg>
+    <svg class="snowcap" id="snowcap" aria-hidden="true"></svg>
     <div class="icicles" id="icicles" aria-hidden="true"></div>
 
     <div class="kicker">La Famillia</div>
@@ -337,7 +317,7 @@
   <span class="bell">🔔</span><span id="music-label">Musique</span>
 </button>
 
-<div class="version">v2.1.0</div>
+<div class="version">v2.2.0</div>
 
 <script>
 /* ---------- Decor: stars, lights, icicles ---------- */
@@ -353,13 +333,114 @@
     s.style.width = s.style.height = z + 'px';
     stars.appendChild(s);
   }
-  const lights = document.getElementById('lights');
-  const n = Math.max(10, Math.round(window.innerWidth / 45));
-  for (let i = 0; i < n; i++) { const b = document.createElement('div'); b.className = 'bulb'; lights.appendChild(b); }
   const ic = document.getElementById('icicles');
   for (let i = 0; i < 14; i++) { const s = document.createElement('span'); s.style.height = (8 + Math.random() * 18) + 'px'; ic.appendChild(s); }
 })();
 
+
+
+/* ---------- Pine garland + snow cap (SVG, rebuilt on resize) ---------- */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  function garland() {
+    seed = 11;
+    const svg = document.getElementById('garland'), W = window.innerWidth;
+    svg.innerHTML = '<defs><filter id="gblur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>'; svg.setAttribute('viewBox', `0 0 ${W} 96`);
+    const span = W < 600 ? 130 : 190, n = Math.max(2, Math.round(W / span)), sw = W / n, top = 6, sag = W < 600 ? 22 : 30;
+    const pt = (x0, t) => { const x1 = x0 + sw, cx = x0 + sw / 2, cy = top + sag * 2; return [(1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1, (1-t)*(1-t)*top + 2*(1-t)*t*cy + t*t*top]; };
+    const greens = ['#123d22', '#1b5530', '#24693b', '#2f7d47', '#3b8f52'];
+    const needles = mk('g', { 'stroke-linecap': 'round' }, svg);
+    for (let i = 0; i < n; i++) {
+      const x0 = i * sw, d = `M${x0},${top} Q${x0 + sw / 2},${top + sag * 2} ${x0 + sw},${top}`;
+      mk('path', { d, stroke: '#0f3320', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, needles);
+      const steps = Math.round(sw / 2.2);
+      for (let k = 0; k <= steps; k++) {
+        const [x, y] = pt(x0, k / steps);
+        for (let j = 0; j < 4; j++) {
+          const a = rnd() * Math.PI * 2, L = 6 + rnd() * 7;
+          mk('line', { x1: x, y1: y, x2: x + Math.cos(a) * L, y2: y + Math.sin(a) * L * 0.85, stroke: greens[(rnd() * greens.length) | 0], 'stroke-width': 1.6 }, needles);
+        }
+      }
+      // a few snow tufts on top of the branches
+      for (let k = 1; k < 6; k++) { const [x, y] = pt(x0, k / 6 + (rnd() - .5) * .08); mk('ellipse', { cx: x, cy: y - 6, rx: 7 + rnd() * 5, ry: 3, fill: '#fff', opacity: .9 }, svg); }
+    }
+    // lights along the swags
+    const cols = ['#ff4d5e', '#ffd23f', '#fff4d6', '#4dabff', '#ff4d5e', '#3ddc84'];
+    let c = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * sw, m = Math.max(3, Math.round(sw / 38));
+      for (let k = 1; k < m; k++) {
+        const [x, y] = pt(x0, k / m), col = cols[c++ % cols.length], delay = ((c * 0.37) % 1.6).toFixed(2) + 's';
+        const g = mk('g', { transform: `translate(${x},${y + 4}) rotate(${(k % 2 ? 1 : -1) * 12})` }, svg);
+        mk('circle', { class: 'halo', cx: 0, cy: 11, r: 9, filter: 'url(#gblur)', fill: col, style: `animation-delay:${delay}` }, g);
+        mk('rect', { x: -3, y: 0, width: 6, height: 5, rx: 1, fill: '#3a3a3a' }, g);
+        mk('ellipse', { class: 'bulb', cx: 0, cy: 11, rx: 5, ry: 7.5, fill: col, style: `animation-delay:${delay}` }, g);
+        mk('ellipse', { cx: -1.6, cy: 8.5, rx: 1.4, ry: 2.6, fill: '#fff', opacity: .55 }, g);
+      }
+      // bauble hanging from every other swag
+      if (i % 2 === 1) {
+        const [x, y] = pt(x0, .5), g = mk('g', { class: 'bauble', style: `transform-origin:${x}px ${y}px` }, svg);
+        mk('line', { x1: x, y1: y, x2: x, y2: y + 26, stroke: '#f2c14e', 'stroke-width': 1.2 }, g);
+        mk('rect', { x: x - 4, y: y + 24, width: 8, height: 6, rx: 1.5, fill: '#f2c14e' }, g);
+        mk('circle', { cx: x, cy: y + 41, r: 12, fill: i % 4 === 1 ? '#d62839' : '#f2c14e' }, g);
+        mk('path', { d: `M${x - 12},${y + 41} q12,6 24,0`, stroke: '#fff', 'stroke-width': 1.5, fill: 'none', opacity: .7 }, g);
+        mk('ellipse', { cx: x - 4, cy: y + 36, rx: 3, ry: 4.5, fill: '#fff', opacity: .5 }, g);
+      }
+    }
+    // red bows at every hook
+    for (let i = 0; i <= n; i++) {
+      const x = i * sw, g = mk('g', { transform: `translate(${x},${top + 4})` }, svg);
+      mk('path', { d: 'M0,0 L-6,26 L-2,22 L1,28 Z', fill: '#a8172a' }, g);
+      mk('path', { d: 'M0,0 L7,25 L3,22 L1,28 Z', fill: '#c41e3a' }, g);
+      mk('path', { d: 'M0,0 C-10,-12 -22,-6 -18,4 C-14,10 -6,6 0,0 Z', fill: '#d62839' }, g);
+      mk('path', { d: 'M0,0 C10,-12 22,-6 18,4 C14,10 6,6 0,0 Z', fill: '#d62839' }, g);
+      mk('path', { d: 'M-3,-2 C-9,-8 -16,-5 -15,1', stroke: '#ff6b78', 'stroke-width': 1.5, fill: 'none' }, g);
+      mk('circle', { cx: 0, cy: 0, r: 4.5, fill: '#a8172a' }, g);
+    }
+  }
+
+  function snowcap() {
+    seed = 23;
+    const svg = document.getElementById('snowcap'), W = svg.getBoundingClientRect().width, H = 70;
+    if (!W) return;
+    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // card outer edge sits 8px in from each side of the svg, card top border at y = 30
+    const L = 4, R = W - 4, base = 46;
+    let d = `M${L + 14},${base} C${L - 2},${base} ${L - 2},${24} ${L + 16},${22}`;
+    let x = L + 16;
+    while (x < R - 40) {
+      const w = 26 + rnd() * 30, h = 6 + rnd() * 12;
+      d += ` Q${x + w / 2},${22 - h * 2} ${x + w},${22 - rnd() * 4}`;
+      x += w;
+    }
+    d += ` Q${(x + R - 16) / 2},${8} ${R - 16},${22} C${R + 2},${24} ${R + 2},${base} ${R - 14},${base}`;
+    // bottom edge going back left, with drips over the card
+    x = R - 14;
+    while (x > L + 30) {
+      const w = 18 + rnd() * 26;
+      if (rnd() < .45 && x - w > L + 30) {
+        const dl = 8 + rnd() * 14, dx = x - w / 2;
+        d += ` L${dx + 6},${base} C${dx + 6},${base + dl} ${dx - 6},${base + dl} ${dx - 6},${base}`;
+        d += ` L${x - w},${base + (rnd() - .5) * 3}`;
+      } else {
+        d += ` Q${x - w / 2},${base + 4 + rnd() * 4} ${x - w},${base}`;
+      }
+      x -= w;
+    }
+    d += ` L${L + 14},${base} Z`;
+    mk('path', { d, fill: '#ffffff' }, svg);
+    // sparkles
+    for (let i = 0; i < Math.round(W / 40); i++) mk('circle', { cx: L + 20 + rnd() * (W - 48), cy: 14 + rnd() * 22, r: .8 + rnd() * 1.2, fill: '#cfe0ff' }, svg);
+  }
+
+  function build() { garland(); snowcap(); }
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snowcap);
+  build();
+})();
 
 /* ---------- Landscape: mountains, pines, chalet, snowman ---------- */
 (function () {
